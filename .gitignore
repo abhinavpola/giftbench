@@ -1,0 +1,8 @@
+node_modules/
+dist/
+results/
+.env
+.env.*
+!.env.example
+*.parquet
+.DS_Store

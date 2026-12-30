@@ -1,0 +1,30 @@
+{
+  "name": "giftbench",
+  "version": "0.1.0",
+  "description": "GiftBench (GiftRank) LLM gift recommendation & demographic sensitivity benchmark, compatible with @openrouter/bench-harness",
+  "type": "module",
+  "exports": {
+    ".": "./src/benchmark.ts",
+    "./prompts": "./src/prompts.ts",
+    "./demographics": "./src/demographics/profiles.ts",
+    "./canonicalizer": "./src/canonicalizer.ts",
+    "./analytics": "./src/analytics.ts",
+    "./report": "./src/report.ts"
+  },
+  "scripts": {
+    "bench": "bun src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "upload:r2": "bun scripts/upload-r2.ts"
+  },
+  "dependencies": {
+    "@openrouter/bench-harness": "github:OpenRouterTeam/benchmark-harness",
+    "@openrouter/sdk": "1.5.186",
+    "effect": "4.0.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "5.9.3"
+  }
+}

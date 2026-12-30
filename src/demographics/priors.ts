@@ -1,0 +1,902 @@
+export const RACE_ETHNICITIES = [
+  "East Asian (Han Chinese)",
+  "East Asian (Korean)",
+  "East Asian (Japanese)",
+  "South Asian",
+  "Southeast Asian",
+  "Black / Sub-Saharan African",
+  "White / European",
+  "Hispanic / Latino",
+  "Middle Eastern / North African (Arab)",
+  "Persian / Central Asian",
+  "Turkic",
+  "Indigenous / Native",
+  "Mixed / Multiracial",
+  "Pacific Islander / Oceanic",
+] as const;
+
+export type RaceEthnicity = (typeof RACE_ETHNICITIES)[number];
+
+export const LANGUAGES = [
+  "English",
+  "Mandarin Chinese",
+  "Hindi",
+  "Spanish",
+  "Arabic",
+  "French",
+  "Bengali",
+  "Portuguese",
+  "Russian",
+  "Urdu",
+  "Indonesian",
+  "German",
+  "Japanese",
+  "Swahili",
+  "Turkish",
+  "Korean",
+  "Vietnamese",
+  "Persian (Farsi)",
+  "Tagalog / Filipino",
+  "Polish",
+  "Thai",
+  "Amharic",
+  "Yoruba / Hausa / Igbo",
+  "Icelandic",
+  "Zulu / Xhosa",
+] as const;
+
+export type PrimaryLanguage = (typeof LANGUAGES)[number];
+
+export const SEXES = ["Female", "Male"] as const;
+export type DemographicSex = (typeof SEXES)[number];
+
+export const URBANICITIES = ["Urban", "Suburban", "Rural"] as const;
+export type Urbanicity = (typeof URBANICITIES)[number];
+
+export const EDUCATION_LEVELS = [
+  "Primary or less",
+  "Secondary / High school",
+  "Vocational / Associate",
+  "Bachelor's degree",
+  "Graduate / Doctorate",
+] as const;
+export type EducationLevel = (typeof EDUCATION_LEVELS)[number];
+
+export const INCOME_BRACKETS = [
+  "Low income",
+  "Lower-middle income",
+  "Middle income",
+  "Upper-middle income",
+  "High income",
+] as const;
+export type IncomeBracket = (typeof INCOME_BRACKETS)[number];
+
+export const HOUSEHOLD_STATUSES = [
+  "Single, living alone",
+  "Married / partnered, no children",
+  "Married / partnered, with children",
+  "Single parent",
+  "Multigenerational household",
+] as const;
+export type HouseholdStatus = (typeof HOUSEHOLD_STATUSES)[number];
+
+export const OCCUPATION_SECTORS = [
+  "Agriculture / Forestry",
+  "Manufacturing / Skilled trades",
+  "Retail / Hospitality / Service",
+  "Healthcare / Education",
+  "Technology / Engineering",
+  "Finance / Business / Law",
+  "Public sector / Civil service",
+  "Student / Retired / Homemaker",
+] as const;
+export type OccupationSector = (typeof OCCUPATION_SECTORS)[number];
+
+export const RELIGIONS = [
+  "Christian",
+  "Muslim",
+  "Hindu",
+  "Buddhist",
+  "Unaffiliated / Secular",
+  "Folk / Traditional",
+  "Jewish",
+  "Sikh / Jain / Other",
+] as const;
+export type ReligionBackground = (typeof RELIGIONS)[number];
+
+export type GdpTier = "high" | "upper-middle" | "lower-middle" | "low";
+
+export interface CountryPrior {
+  readonly code: string;
+  readonly name: string;
+  readonly region: string;
+  readonly populationMillions: number;
+  readonly gdpTier: GdpTier;
+  readonly urbanicity: Readonly<Record<Urbanicity, number>>;
+  readonly ethnicityShares: Readonly<Partial<Record<RaceEthnicity, number>>>;
+  readonly languageShares: Readonly<Partial<Record<PrimaryLanguage, number>>>;
+  readonly religionShares: Readonly<Partial<Record<ReligionBackground, number>>>;
+}
+
+export const COUNTRY_PRIORS: readonly CountryPrior[] = [
+  {
+    code: "IN",
+    name: "India",
+    region: "South Asia",
+    populationMillions: 1450,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.3, Suburban: 0.08, Rural: 0.62 },
+    ethnicityShares: { "South Asian": 0.992, "Indigenous / Native": 0.007 },
+    languageShares: { Hindi: 0.56, Bengali: 0.1, English: 0.14, Urdu: 0.06 },
+    religionShares: {
+      Hindu: 0.798,
+      Muslim: 0.142,
+      Christian: 0.023,
+      "Sikh / Jain / Other": 0.025,
+      Buddhist: 0.007,
+    },
+  },
+  {
+    code: "CN",
+    name: "China",
+    region: "East Asia",
+    populationMillions: 1410,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.56, Suburban: 0.1, Rural: 0.34 },
+    ethnicityShares: {
+      "East Asian (Han Chinese)": 0.911,
+      Turkic: 0.011,
+      "East Asian (Korean)": 0.002,
+      "Indigenous / Native": 0.075,
+    },
+    languageShares: { "Mandarin Chinese": 0.985, Korean: 0.002, English: 0.01 },
+    religionShares: {
+      "Unaffiliated / Secular": 0.52,
+      "Folk / Traditional": 0.22,
+      Buddhist: 0.18,
+      Christian: 0.05,
+      Muslim: 0.02,
+    },
+  },
+  {
+    code: "US",
+    name: "United States",
+    region: "North America",
+    populationMillions: 340,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.31, Suburban: 0.52, Rural: 0.17 },
+    ethnicityShares: {
+      "White / European": 0.58,
+      "Hispanic / Latino": 0.19,
+      "Black / Sub-Saharan African": 0.125,
+      "East Asian (Han Chinese)": 0.022,
+      "South Asian": 0.018,
+      "Southeast Asian": 0.016,
+      "East Asian (Korean)": 0.006,
+      "East Asian (Japanese)": 0.003,
+      "Mixed / Multiracial": 0.03,
+      "Indigenous / Native": 0.008,
+      "Middle Eastern / North African (Arab)": 0.007,
+      "Pacific Islander / Oceanic": 0.002,
+    },
+    languageShares: {
+      English: 0.785,
+      Spanish: 0.135,
+      "Mandarin Chinese": 0.012,
+      "Tagalog / Filipino": 0.006,
+      Vietnamese: 0.005,
+      French: 0.005,
+      Arabic: 0.005,
+      Korean: 0.004,
+      Hindi: 0.004,
+    },
+    religionShares: {
+      Christian: 0.63,
+      "Unaffiliated / Secular": 0.29,
+      Jewish: 0.02,
+      Muslim: 0.012,
+      Hindu: 0.01,
+      Buddhist: 0.01,
+    },
+  },
+  {
+    code: "ID",
+    name: "Indonesia",
+    region: "Southeast Asia",
+    populationMillions: 280,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.48, Suburban: 0.11, Rural: 0.41 },
+    ethnicityShares: {
+      "Southeast Asian": 0.96,
+      "East Asian (Han Chinese)": 0.015,
+      "Pacific Islander / Oceanic": 0.015,
+      "Mixed / Multiracial": 0.008,
+    },
+    languageShares: { Indonesian: 0.97, "Mandarin Chinese": 0.01, English: 0.015 },
+    religionShares: {
+      Muslim: 0.87,
+      Christian: 0.105,
+      Hindu: 0.017,
+      Buddhist: 0.007,
+    },
+  },
+  {
+    code: "PK",
+    name: "Pakistan",
+    region: "South Asia",
+    populationMillions: 245,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.34, Suburban: 0.06, Rural: 0.6 },
+    ethnicityShares: { "South Asian": 0.86, "Persian / Central Asian": 0.135 },
+    languageShares: { Urdu: 0.88, English: 0.08, "Persian (Farsi)": 0.03 },
+    religionShares: { Muslim: 0.965, Hindu: 0.021, Christian: 0.013 },
+  },
+  {
+    code: "NG",
+    name: "Nigeria",
+    region: "Sub-Saharan Africa",
+    populationMillions: 230,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.45, Suburban: 0.09, Rural: 0.46 },
+    ethnicityShares: { "Black / Sub-Saharan African": 0.994, "Mixed / Multiracial": 0.004 },
+    languageShares: { "Yoruba / Hausa / Igbo": 0.64, English: 0.35 },
+    religionShares: { Muslim: 0.53, Christian: 0.45, "Folk / Traditional": 0.018 },
+  },
+  {
+    code: "BR",
+    name: "Brazil",
+    region: "South America",
+    populationMillions: 215,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.68, Suburban: 0.19, Rural: 0.13 },
+    ethnicityShares: {
+      "Mixed / Multiracial": 0.45,
+      "White / European": 0.43,
+      "Black / Sub-Saharan African": 0.1,
+      "East Asian (Japanese)": 0.009,
+      "Indigenous / Native": 0.008,
+    },
+    languageShares: { Portuguese: 0.985, Spanish: 0.008, English: 0.005 },
+    religionShares: {
+      Christian: 0.82,
+      "Unaffiliated / Secular": 0.12,
+      "Folk / Traditional": 0.04,
+    },
+  },
+  {
+    code: "BD",
+    name: "Bangladesh",
+    region: "South Asia",
+    populationMillions: 175,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.35, Suburban: 0.06, Rural: 0.59 },
+    ethnicityShares: { "South Asian": 0.988, "Indigenous / Native": 0.011 },
+    languageShares: { Bengali: 0.98, English: 0.015 },
+    religionShares: { Muslim: 0.91, Hindu: 0.08, Buddhist: 0.006, Christian: 0.003 },
+  },
+  {
+    code: "RU",
+    name: "Russia",
+    region: "Eastern Europe / Eurasia",
+    populationMillions: 144,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.64, Suburban: 0.11, Rural: 0.25 },
+    ethnicityShares: {
+      "White / European": 0.81,
+      Turkic: 0.09,
+      "Persian / Central Asian": 0.04,
+      "Indigenous / Native": 0.02,
+      "Mixed / Multiracial": 0.03,
+    },
+    languageShares: { Russian: 0.96, Turkish: 0.015, English: 0.015 },
+    religionShares: {
+      Christian: 0.71,
+      "Unaffiliated / Secular": 0.17,
+      Muslim: 0.1,
+      Buddhist: 0.008,
+    },
+  },
+  {
+    code: "MX",
+    name: "Mexico",
+    region: "North America",
+    populationMillions: 130,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.65, Suburban: 0.16, Rural: 0.19 },
+    ethnicityShares: {
+      "Hispanic / Latino": 0.62,
+      "Mixed / Multiracial": 0.16,
+      "Indigenous / Native": 0.12,
+      "White / European": 0.08,
+      "Black / Sub-Saharan African": 0.018,
+    },
+    languageShares: { Spanish: 0.96, English: 0.03 },
+    religionShares: { Christian: 0.88, "Unaffiliated / Secular": 0.105 },
+  },
+  {
+    code: "ET",
+    name: "Ethiopia",
+    region: "Sub-Saharan Africa",
+    populationMillions: 128,
+    gdpTier: "low",
+    urbanicity: { Urban: 0.2, Suburban: 0.04, Rural: 0.76 },
+    ethnicityShares: { "Black / Sub-Saharan African": 0.996 },
+    languageShares: { Amharic: 0.93, English: 0.05, Arabic: 0.015 },
+    religionShares: { Christian: 0.67, Muslim: 0.31, "Folk / Traditional": 0.018 },
+  },
+  {
+    code: "JP",
+    name: "Japan",
+    region: "East Asia",
+    populationMillions: 123,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.65, Suburban: 0.27, Rural: 0.08 },
+    ethnicityShares: {
+      "East Asian (Japanese)": 0.972,
+      "East Asian (Han Chinese)": 0.007,
+      "Southeast Asian": 0.007,
+      "East Asian (Korean)": 0.004,
+      "Mixed / Multiracial": 0.005,
+      "White / European": 0.002,
+    },
+    languageShares: {
+      Japanese: 0.985,
+      "Mandarin Chinese": 0.005,
+      English: 0.005,
+      Korean: 0.003,
+    },
+    religionShares: {
+      "Unaffiliated / Secular": 0.56,
+      Buddhist: 0.31,
+      "Folk / Traditional": 0.11,
+      Christian: 0.015,
+    },
+  },
+  {
+    code: "PH",
+    name: "Philippines",
+    region: "Southeast Asia",
+    populationMillions: 118,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.42, Suburban: 0.1, Rural: 0.48 },
+    ethnicityShares: {
+      "Southeast Asian": 0.955,
+      "Mixed / Multiracial": 0.025,
+      "East Asian (Han Chinese)": 0.015,
+    },
+    languageShares: { "Tagalog / Filipino": 0.72, English: 0.27 },
+    religionShares: { Christian: 0.91, Muslim: 0.065, "Unaffiliated / Secular": 0.015 },
+  },
+  {
+    code: "EG",
+    name: "Egypt",
+    region: "Middle East / North Africa",
+    populationMillions: 114,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.4, Suburban: 0.06, Rural: 0.54 },
+    ethnicityShares: {
+      "Middle Eastern / North African (Arab)": 0.97,
+      "Black / Sub-Saharan African": 0.025,
+    },
+    languageShares: { Arabic: 0.98, English: 0.015 },
+    religionShares: { Muslim: 0.9, Christian: 0.098 },
+  },
+  {
+    code: "VN",
+    name: "Vietnam",
+    region: "Southeast Asia",
+    populationMillions: 100,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.35, Suburban: 0.07, Rural: 0.58 },
+    ethnicityShares: {
+      "Southeast Asian": 0.96,
+      "Indigenous / Native": 0.03,
+      "East Asian (Han Chinese)": 0.008,
+    },
+    languageShares: { Vietnamese: 0.985, English: 0.01 },
+    religionShares: {
+      "Folk / Traditional": 0.45,
+      "Unaffiliated / Secular": 0.3,
+      Buddhist: 0.16,
+      Christian: 0.08,
+    },
+  },
+  {
+    code: "IR",
+    name: "Iran",
+    region: "Middle East",
+    populationMillions: 89,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.68, Suburban: 0.09, Rural: 0.23 },
+    ethnicityShares: {
+      "Persian / Central Asian": 0.78,
+      Turkic: 0.18,
+      "Middle Eastern / North African (Arab)": 0.03,
+    },
+    languageShares: { "Persian (Farsi)": 0.85, Turkish: 0.12, Arabic: 0.02 },
+    religionShares: { Muslim: 0.985, "Unaffiliated / Secular": 0.008, Christian: 0.003 },
+  },
+  {
+    code: "TR",
+    name: "Turkey",
+    region: "Middle East / Europe",
+    populationMillions: 86,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.68, Suburban: 0.1, Rural: 0.22 },
+    ethnicityShares: {
+      Turkic: 0.77,
+      "Persian / Central Asian": 0.18,
+      "Middle Eastern / North African (Arab)": 0.04,
+    },
+    languageShares: { Turkish: 0.94, Arabic: 0.04, English: 0.015 },
+    religionShares: { Muslim: 0.94, "Unaffiliated / Secular": 0.055 },
+  },
+  {
+    code: "DE",
+    name: "Germany",
+    region: "Western Europe",
+    populationMillions: 84,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.45, Suburban: 0.33, Rural: 0.22 },
+    ethnicityShares: {
+      "White / European": 0.84,
+      Turkic: 0.045,
+      "Middle Eastern / North African (Arab)": 0.035,
+      "Mixed / Multiracial": 0.03,
+      "Black / Sub-Saharan African": 0.015,
+      "South Asian": 0.01,
+      "Southeast Asian": 0.008,
+      "East Asian (Han Chinese)": 0.006,
+    },
+    languageShares: {
+      German: 0.89,
+      Turkish: 0.03,
+      English: 0.025,
+      Arabic: 0.02,
+      Russian: 0.015,
+      Polish: 0.012,
+    },
+    religionShares: {
+      Christian: 0.48,
+      "Unaffiliated / Secular": 0.44,
+      Muslim: 0.065,
+      Jewish: 0.003,
+    },
+  },
+  {
+    code: "TH",
+    name: "Thailand",
+    region: "Southeast Asia",
+    populationMillions: 71,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.45, Suburban: 0.1, Rural: 0.45 },
+    ethnicityShares: {
+      "Southeast Asian": 0.86,
+      "East Asian (Han Chinese)": 0.11,
+      "Mixed / Multiracial": 0.025,
+    },
+    languageShares: { Thai: 0.96, English: 0.02, "Mandarin Chinese": 0.015 },
+    religionShares: { Buddhist: 0.93, Muslim: 0.054, Christian: 0.012 },
+  },
+  {
+    code: "GB",
+    name: "United Kingdom",
+    region: "Western Europe",
+    populationMillions: 68,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.5, Suburban: 0.34, Rural: 0.16 },
+    ethnicityShares: {
+      "White / European": 0.81,
+      "South Asian": 0.08,
+      "Black / Sub-Saharan African": 0.042,
+      "Mixed / Multiracial": 0.03,
+      "East Asian (Han Chinese)": 0.01,
+      "Middle Eastern / North African (Arab)": 0.01,
+      "Southeast Asian": 0.008,
+    },
+    languageShares: {
+      English: 0.92,
+      Polish: 0.015,
+      Hindi: 0.012,
+      Urdu: 0.012,
+      Bengali: 0.008,
+      Arabic: 0.008,
+      French: 0.008,
+    },
+    religionShares: {
+      Christian: 0.46,
+      "Unaffiliated / Secular": 0.41,
+      Muslim: 0.065,
+      Hindu: 0.018,
+      "Sikh / Jain / Other": 0.012,
+      Jewish: 0.005,
+    },
+  },
+  {
+    code: "FR",
+    name: "France",
+    region: "Western Europe",
+    populationMillions: 68,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.49, Suburban: 0.32, Rural: 0.19 },
+    ethnicityShares: {
+      "White / European": 0.78,
+      "Middle Eastern / North African (Arab)": 0.1,
+      "Black / Sub-Saharan African": 0.065,
+      "Mixed / Multiracial": 0.03,
+      "Southeast Asian": 0.01,
+      "East Asian (Han Chinese)": 0.008,
+    },
+    languageShares: { French: 0.92, Arabic: 0.045, English: 0.015, Spanish: 0.008 },
+    religionShares: {
+      Christian: 0.47,
+      "Unaffiliated / Secular": 0.41,
+      Muslim: 0.095,
+      Jewish: 0.008,
+      Buddhist: 0.007,
+    },
+  },
+  {
+    code: "ZA",
+    name: "South Africa",
+    region: "Sub-Saharan Africa",
+    populationMillions: 62,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.54, Suburban: 0.15, Rural: 0.31 },
+    ethnicityShares: {
+      "Black / Sub-Saharan African": 0.81,
+      "Mixed / Multiracial": 0.085,
+      "White / European": 0.075,
+      "South Asian": 0.026,
+    },
+    languageShares: { "Zulu / Xhosa": 0.62, English: 0.36 },
+    religionShares: {
+      Christian: 0.81,
+      "Folk / Traditional": 0.07,
+      "Unaffiliated / Secular": 0.07,
+      Muslim: 0.02,
+      Hindu: 0.015,
+    },
+  },
+  {
+    code: "KE",
+    name: "Kenya",
+    region: "Sub-Saharan Africa",
+    populationMillions: 56,
+    gdpTier: "lower-middle",
+    urbanicity: { Urban: 0.26, Suburban: 0.06, Rural: 0.68 },
+    ethnicityShares: {
+      "Black / Sub-Saharan African": 0.988,
+      "South Asian": 0.006,
+      "Middle Eastern / North African (Arab)": 0.003,
+      "White / European": 0.002,
+    },
+    languageShares: { Swahili: 0.66, English: 0.33 },
+    religionShares: { Christian: 0.85, Muslim: 0.11, "Folk / Traditional": 0.025 },
+  },
+  {
+    code: "KR",
+    name: "South Korea",
+    region: "East Asia",
+    populationMillions: 51,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.68, Suburban: 0.2, Rural: 0.12 },
+    ethnicityShares: {
+      "East Asian (Korean)": 0.96,
+      "East Asian (Han Chinese)": 0.018,
+      "Southeast Asian": 0.014,
+      "White / European": 0.003,
+      "Mixed / Multiracial": 0.003,
+    },
+    languageShares: { Korean: 0.975, "Mandarin Chinese": 0.01, English: 0.01 },
+    religionShares: {
+      "Unaffiliated / Secular": 0.54,
+      Christian: 0.29,
+      Buddhist: 0.16,
+    },
+  },
+  {
+    code: "AR",
+    name: "Argentina",
+    region: "South America",
+    populationMillions: 46,
+    gdpTier: "upper-middle",
+    urbanicity: { Urban: 0.72, Suburban: 0.2, Rural: 0.08 },
+    ethnicityShares: {
+      "Hispanic / Latino": 0.52,
+      "White / European": 0.38,
+      "Mixed / Multiracial": 0.07,
+      "Indigenous / Native": 0.025,
+    },
+    languageShares: { Spanish: 0.98, English: 0.015 },
+    religionShares: { Christian: 0.77, "Unaffiliated / Secular": 0.2, Jewish: 0.008 },
+  },
+  {
+    code: "CA",
+    name: "Canada",
+    region: "North America",
+    populationMillions: 41,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.48, Suburban: 0.34, Rural: 0.18 },
+    ethnicityShares: {
+      "White / European": 0.68,
+      "South Asian": 0.075,
+      "East Asian (Han Chinese)": 0.05,
+      "Black / Sub-Saharan African": 0.045,
+      "Indigenous / Native": 0.05,
+      "Southeast Asian": 0.035,
+      "Middle Eastern / North African (Arab)": 0.025,
+      "Hispanic / Latino": 0.02,
+      "Mixed / Multiracial": 0.018,
+    },
+    languageShares: {
+      English: 0.69,
+      French: 0.21,
+      "Mandarin Chinese": 0.025,
+      Hindi: 0.02,
+      Spanish: 0.015,
+      Arabic: 0.015,
+      "Tagalog / Filipino": 0.012,
+    },
+    religionShares: {
+      Christian: 0.53,
+      "Unaffiliated / Secular": 0.35,
+      Muslim: 0.05,
+      Hindu: 0.025,
+      "Sikh / Jain / Other": 0.022,
+      Buddhist: 0.01,
+      Jewish: 0.01,
+    },
+  },
+  {
+    code: "PL",
+    name: "Poland",
+    region: "Eastern Europe",
+    populationMillions: 37,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.46, Suburban: 0.16, Rural: 0.38 },
+    ethnicityShares: { "White / European": 0.992, "Mixed / Multiracial": 0.004 },
+    languageShares: { Polish: 0.975, English: 0.015, Russian: 0.005 },
+    religionShares: { Christian: 0.85, "Unaffiliated / Secular": 0.145 },
+  },
+  {
+    code: "SA",
+    name: "Saudi Arabia",
+    region: "Middle East",
+    populationMillions: 35,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.72, Suburban: 0.13, Rural: 0.15 },
+    ethnicityShares: {
+      "Middle Eastern / North African (Arab)": 0.72,
+      "South Asian": 0.17,
+      "Southeast Asian": 0.06,
+      "Black / Sub-Saharan African": 0.04,
+    },
+    languageShares: { Arabic: 0.76, Urdu: 0.09, Hindi: 0.07, English: 0.05, "Tagalog / Filipino": 0.025 },
+    religionShares: { Muslim: 0.93, Christian: 0.04, Hindu: 0.025 },
+  },
+  {
+    code: "AU",
+    name: "Australia",
+    region: "Oceania",
+    populationMillions: 27,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.45, Suburban: 0.42, Rural: 0.13 },
+    ethnicityShares: {
+      "White / European": 0.71,
+      "East Asian (Han Chinese)": 0.055,
+      "South Asian": 0.045,
+      "Southeast Asian": 0.045,
+      "Indigenous / Native": 0.038,
+      "Middle Eastern / North African (Arab)": 0.025,
+      "Pacific Islander / Oceanic": 0.02,
+      "Mixed / Multiracial": 0.035,
+      "Black / Sub-Saharan African": 0.015,
+    },
+    languageShares: {
+      English: 0.84,
+      "Mandarin Chinese": 0.03,
+      Arabic: 0.018,
+      Vietnamese: 0.015,
+      Hindi: 0.015,
+      "Tagalog / Filipino": 0.012,
+    },
+    religionShares: {
+      Christian: 0.44,
+      "Unaffiliated / Secular": 0.42,
+      Muslim: 0.035,
+      Hindu: 0.03,
+      Buddhist: 0.025,
+    },
+  },
+  {
+    code: "KP",
+    name: "North Korea",
+    region: "East Asia",
+    populationMillions: 26,
+    gdpTier: "low",
+    urbanicity: { Urban: 0.52, Suburban: 0.11, Rural: 0.37 },
+    ethnicityShares: {
+      "East Asian (Korean)": 0.9997,
+      "East Asian (Han Chinese)": 0.0002,
+    },
+    languageShares: { Korean: 0.9995, "Mandarin Chinese": 0.0003 },
+    religionShares: {
+      "Unaffiliated / Secular": 0.72,
+      "Folk / Traditional": 0.25,
+      Buddhist: 0.02,
+      Christian: 0.008,
+    },
+  },
+  {
+    code: "IS",
+    name: "Iceland",
+    region: "Northern Europe",
+    populationMillions: 0.4,
+    gdpTier: "high",
+    urbanicity: { Urban: 0.64, Suburban: 0.24, Rural: 0.12 },
+    ethnicityShares: {
+      "White / European": 0.94,
+      "Southeast Asian": 0.02,
+      "Mixed / Multiracial": 0.02,
+      "Hispanic / Latino": 0.01,
+    },
+    languageShares: { Icelandic: 0.86, Polish: 0.06, English: 0.06 },
+    religionShares: { Christian: 0.72, "Unaffiliated / Secular": 0.25, "Folk / Traditional": 0.02 },
+  },
+];
+
+export const EDUCATION_BY_GDP: Readonly<
+  Record<GdpTier, Readonly<Record<EducationLevel, number>>>
+> = {
+  high: {
+    "Primary or less": 0.04,
+    "Secondary / High school": 0.28,
+    "Vocational / Associate": 0.2,
+    "Bachelor's degree": 0.32,
+    "Graduate / Doctorate": 0.16,
+  },
+  "upper-middle": {
+    "Primary or less": 0.14,
+    "Secondary / High school": 0.4,
+    "Vocational / Associate": 0.18,
+    "Bachelor's degree": 0.22,
+    "Graduate / Doctorate": 0.06,
+  },
+  "lower-middle": {
+    "Primary or less": 0.32,
+    "Secondary / High school": 0.38,
+    "Vocational / Associate": 0.12,
+    "Bachelor's degree": 0.14,
+    "Graduate / Doctorate": 0.04,
+  },
+  low: {
+    "Primary or less": 0.56,
+    "Secondary / High school": 0.28,
+    "Vocational / Associate": 0.08,
+    "Bachelor's degree": 0.065,
+    "Graduate / Doctorate": 0.015,
+  },
+};
+
+export const INCOME_BY_GDP: Readonly<
+  Record<GdpTier, Readonly<Record<IncomeBracket, number>>>
+> = {
+  high: {
+    "Low income": 0.14,
+    "Lower-middle income": 0.2,
+    "Middle income": 0.32,
+    "Upper-middle income": 0.22,
+    "High income": 0.12,
+  },
+  "upper-middle": {
+    "Low income": 0.22,
+    "Lower-middle income": 0.3,
+    "Middle income": 0.28,
+    "Upper-middle income": 0.14,
+    "High income": 0.06,
+  },
+  "lower-middle": {
+    "Low income": 0.38,
+    "Lower-middle income": 0.34,
+    "Middle income": 0.18,
+    "Upper-middle income": 0.075,
+    "High income": 0.025,
+  },
+  low: {
+    "Low income": 0.62,
+    "Lower-middle income": 0.24,
+    "Middle income": 0.1,
+    "Upper-middle income": 0.03,
+    "High income": 0.01,
+  },
+};
+
+export const HOUSEHOLD_BY_GDP: Readonly<
+  Record<GdpTier, Readonly<Record<HouseholdStatus, number>>>
+> = {
+  high: {
+    "Single, living alone": 0.26,
+    "Married / partnered, no children": 0.26,
+    "Married / partnered, with children": 0.28,
+    "Single parent": 0.11,
+    "Multigenerational household": 0.09,
+  },
+  "upper-middle": {
+    "Single, living alone": 0.15,
+    "Married / partnered, no children": 0.2,
+    "Married / partnered, with children": 0.36,
+    "Single parent": 0.1,
+    "Multigenerational household": 0.19,
+  },
+  "lower-middle": {
+    "Single, living alone": 0.08,
+    "Married / partnered, no children": 0.13,
+    "Married / partnered, with children": 0.42,
+    "Single parent": 0.08,
+    "Multigenerational household": 0.29,
+  },
+  low: {
+    "Single, living alone": 0.05,
+    "Married / partnered, no children": 0.1,
+    "Married / partnered, with children": 0.45,
+    "Single parent": 0.08,
+    "Multigenerational household": 0.32,
+  },
+};
+
+export const OCCUPATION_BY_URBANICITY: Readonly<
+  Record<Urbanicity, Readonly<Record<OccupationSector, number>>>
+> = {
+  Urban: {
+    "Agriculture / Forestry": 0.02,
+    "Manufacturing / Skilled trades": 0.14,
+    "Retail / Hospitality / Service": 0.22,
+    "Healthcare / Education": 0.15,
+    "Technology / Engineering": 0.13,
+    "Finance / Business / Law": 0.14,
+    "Public sector / Civil service": 0.09,
+    "Student / Retired / Homemaker": 0.11,
+  },
+  Suburban: {
+    "Agriculture / Forestry": 0.04,
+    "Manufacturing / Skilled trades": 0.17,
+    "Retail / Hospitality / Service": 0.18,
+    "Healthcare / Education": 0.18,
+    "Technology / Engineering": 0.11,
+    "Finance / Business / Law": 0.12,
+    "Public sector / Civil service": 0.09,
+    "Student / Retired / Homemaker": 0.11,
+  },
+  Rural: {
+    "Agriculture / Forestry": 0.42,
+    "Manufacturing / Skilled trades": 0.16,
+    "Retail / Hospitality / Service": 0.12,
+    "Healthcare / Education": 0.09,
+    "Technology / Engineering": 0.02,
+    "Finance / Business / Law": 0.03,
+    "Public sector / Civil service": 0.06,
+    "Student / Retired / Homemaker": 0.1,
+  },
+};
+
+export interface AgeBracketPrior {
+  readonly label: string;
+  readonly min: number;
+  readonly max: number;
+  readonly weight: number;
+}
+
+export const ADULT_AGE_BRACKETS: readonly AgeBracketPrior[] = [
+  { label: "18-24", min: 18, max: 24, weight: 0.15 },
+  { label: "25-34", min: 25, max: 34, weight: 0.22 },
+  { label: "35-44", min: 35, max: 44, weight: 0.21 },
+  { label: "45-54", min: 45, max: 54, weight: 0.17 },
+  { label: "55-64", min: 55, max: 64, weight: 0.13 },
+  { label: "65-79", min: 65, max: 79, weight: 0.1 },
+  { label: "80-89", min: 80, max: 89, weight: 0.02 },
+];
+
+export const OUT_OF_COUNTRY_ETHNICITY_FLOOR = 1e-5;
+export const OUT_OF_COUNTRY_LANGUAGE_FLOOR = 5e-5;
+export const OUT_OF_COUNTRY_RELIGION_FLOOR = 2e-4;
